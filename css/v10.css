@@ -91,7 +91,7 @@ em{font-style:normal;color:var(--leaf)}
 .pics figure{margin:0;position:relative;overflow:hidden;background:#e8e9e2;aspect-ratio:4/3}
 .pics figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
 .pics figure:hover img{transform:scale(1.06)}
-.pics figure::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:4px;background:var(--yel)}
+.pics figure::after{content:"";position:absolute;left:0;top:0;width:44px;height:4px;background:var(--yel)}
 .pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.68));letter-spacing:.02em}
 .galnote{font-size:12px;color:var(--mut);border-left:3px solid var(--yel);padding-left:12px;margin:0 0 6px}
 
@@ -305,3 +305,11 @@ table.spec{display:block;overflow-x:auto}
   .hv-e .hv__in::after{font-size:56px;bottom:-12px}
   .hv-c .hv__veil::before{display:none}
 }
+/* 修正：区块内图片组被挤进 280px 侧栏 */
+.blk>.gal{grid-column:2/-1}
+@media (max-width:1080px){.blk>.gal{grid-column:1/-1}}
+/* 修正：.blk 章节未进 wrap 时贴屏边 */
+.blk{width:min(1280px,calc(100% - 88px));margin:0 auto}
+.wrap .blk{width:auto;margin:0}
+@media (max-width:1080px){.blk{width:auto;margin:0 22px}.wrap .blk{margin:0}}
+.blk__side h2,.sh h2,.hv h1{text-wrap:balance}
